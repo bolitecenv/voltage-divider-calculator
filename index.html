@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>分圧抵抗計算 | Voltage Divider Calculator</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ee;color:#172f2c;font:16px/1.65 system-ui;margin:0}main{max-width:920px;margin:auto;padding:5vh 5%}header,footer,label,article,aside{display:flex;align-items:center;justify-content:space-between;gap:12px}header,footer{font:14px monospace;padding:20px 0;border-bottom:2px solid}footer{border-top:1px solid;border-bottom:none;flex-wrap:wrap}h1{margin:.65em 0;font-size:clamp(25px,4vw,40px);letter-spacing:-.04em}section{display:grid;grid-template-columns:1fr 1fr;gap:20px}figure{background:#e5eae2;margin:0;padding:10px}svg{max-height:340px;width:100%;display:block}label,aside{padding:12px 0;border-bottom:1px solid #ccd1c6}input,button,select{color:inherit;background:white;border:1px solid #aabbb3;font:inherit;padding:8px}input{width:7em;text-align:right;font-family:monospace}button{margin-top:16px;cursor:pointer}article{background:#163832;color:white;padding:20px;margin-top:20px;flex-wrap:wrap}output{font:600 clamp(28px,5vw,44px) monospace;color:#b7f5cb}a{color:inherit}p{font-size:14px}b{font-family:monospace}small{color:#446359} @media(max-width:620px){section{grid-template-columns:1fr}svg{height:226px}main{padding-top:0}}
+</style>
+<main><header>R1 / R2 &nbsp;·&nbsp; DC <select aria-label="Language" id="lang"><option>日本語</option><option>English</option><option>简体中文</option></select></header>
+<h1 data-t="0"></h1>
+<section><figure><svg viewBox="0 0 320 280" role="img" aria-label="Vin → R1 → Vout → R2 ∥ RL → GND">
+<g stroke="#1b433a" stroke-width="3" fill="none"><path d="M95 24V254M75 254h40m-34 7h28m-22 7h16M95 137H277"/><g fill="#fafaf6"><rect x="81" y="50" width="28" height="60"/><rect x="81" y="166" width="28" height="60"/></g><path stroke-dasharray="5 4" d="M218 137v29m-14 0h28v60h-28zM218 226v17H95"/><circle cx="95" cy="24" r="5" fill="white"/></g>
+<g fill="#ba401a"><circle cx="95" cy="137" r="6"/><circle cx="277" cy="137" r="5"/></g>
+<g font-family="monospace" font-size="17" fill="#17332d"><text x="112" y="29">VIN</text><text x="37" y="86">R1</text><text x="37" y="204">R2</text><text x="244" y="203">RL</text><text x="187" y="118" fill="#a63316">VOUT</text></g></svg></figure>
+<div><label><span data-t="1"></span><input type="number" value="5" step="any" min="0" id="vin"></label>
+<label>R1 (kΩ)<input id="r1" type="number" value="10" min="0" step="any"></label>
+<label>R2 (kΩ)<input id="r2" type="number" value="10" min="0" step="any"></label>
+<label>RL (kΩ)<input id="rl" type="number" step="any" min="0"></label>
+<small data-t="2"></small><br><button id="reset" data-t="3"></button></div></section>
+<article aria-live="polite"><span data-t="4"></span><output id="vout"></output></article>
+<aside><span data-t="5"></span><b id="current"></b></aside><aside>R1 / R2 <b id="power"></b></aside>
+<p id="warning" role="alert"></p><p>VOUT = VIN × (R2 ∥ RL) / (R1 + R2 ∥ RL)</p>
+<p data-t="6"></p><footer><span>MIT · bolitecenv</span><a href="https://github.com/bolitecenv/voltage-divider-calculator">GitHub ↗</a></footer></main>
+<script src="./calculator.js"></script></html>

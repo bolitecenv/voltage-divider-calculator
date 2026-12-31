@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "name": "Voltage Divider Calculator",
+  "type": "web",
+  "category": "circuit",
+  "url": "https://bolitecenv.github.io/voltage-divider-calculator/",
+  "license": "MIT",
+  "devices": [],
+  "components": ["Resistor"],
+  "tags": ["分圧抵抗", "ADC", "Voltage divider", "分压电阻"],
+  "description": {
+    "ja": "電源電圧と抵抗値から出力電圧、電流、消費電力を計算します。負荷抵抗を接続したときの電圧変化も確認できます。",
+    "en": "Calculate output voltage, current and resistor power. Add a load to see how it changes the output.",
+    "zh-Hans": "根据输入电压和电阻值计算输出电压、电流及功耗。接入负载后可查看输出电压的变化。"
+  },
+  "privacy": {"execution": "browser", "externalTransmission": false}
+}
