@@ -57,5 +57,10 @@
         }
       }
     ]
+  },
+  "details": {
+    "en": "**Example**\n\nSet VIN to 5 V and both resistors to 10 kΩ. Leave RL blank for 2.500 V or enter 10 kΩ for 1.667 V. This ideal DC model excludes component tolerances.",
+    "ja": "**計算例**\n\n入力 5 V、R1 と R2 は各 10 kΩ。RL を空欄にすると 2.500 V、RL に 10 kΩ を入れると 1.667 V になります。抵抗の公差を含まない理想直流モデルです。",
+    "zh-Hans": "**计算示例**\n\n输入 5 V，R1 和 R2 均为 10 kΩ。RL 留空时输出 2.500 V，填入 10 kΩ 时输出 1.667 V。该理想直流模型未考虑电阻公差。"
   }
 }
