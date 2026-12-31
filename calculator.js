@@ -1,3 +1,4 @@
+import {calculate} from './calculate.mjs';
 'use strict';
 const $ = id => document.getElementById(id);
 const language = $('lang');
@@ -14,9 +15,13 @@ function update(){
  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=words[+el.dataset.t]);
  const [v,a,b,l]=fields.map(el=>el.valueAsNumber);
  const open=fields[3].value===''&&!fields[3].validity.badInput;
- const lower=open?b:1/(1/b+1/l);
- const i=v/(a+lower),out=i*lower,p1=i*i*a,p2=out*out/b;
- const ok=v>=0&&a>0&&b>0&&(open||l>0)&&[out,i,p1,p2,a+lower].every(Number.isFinite)&&lower>0;
+ let i,out,p1,p2,ok=false;
+ try {
+   if (!open && !(l>0)) throw new RangeError();
+   const result=calculate({vin:v,r1:a*1000,r2:b*1000,load:open?0:l*1000});
+   i=result.current*1000;out=result.vout;p1=result.p1*1000;p2=result.p2*1000;
+   ok=[i,out,p1,p2].every(Number.isFinite);
+ } catch {}
  const fmt=x=>x!==0&&x<0.001?x.toExponential(3):x.toFixed(3);
  $('warning').textContent=ok?'':words[7];
  $('vout').value=ok?fmt(out)+' V':'—';
